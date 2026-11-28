@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="docs/images/hero.jpg" alt="Smart glasses sending a tap to Gemini on a phone" width="100%">
+  <img src="docs/images/hero.jpg" alt="Meta glasses sending a tap to Gemini on a phone" width="100%">
 </p>
 
 <h1 align="center">GlassTap</h1>
 
 <p align="center">
-  <b>Tap your smart glasses. Talk to Gemini.</b><br>
-  A tiny, free, unofficial Android app that turns the tap on your glasses into a Gemini Live button.<br>
+  <b>Tap your Meta glasses. Talk to Gemini.</b><br>
+  A tiny, free, unofficial Android app that turns the tap on your Ray-Ban Meta glasses into a Gemini Live button.<br>
   The phone can stay in your pocket.
 </p>
 
@@ -15,6 +15,7 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/for-Meta%20glasses-0866FF" alt="For Meta glasses">
   <img src="https://img.shields.io/badge/Android-13%2B-3DDC84?logo=android&logoColor=white" alt="Android 13+">
   <img src="https://img.shields.io/badge/size-~125%20KB-informational" alt="About 125 KB">
   <img src="https://img.shields.io/badge/internet%20access-none-success" alt="No internet access">
@@ -44,7 +45,7 @@
 
 ## Why this exists
 
-Smart glasses are great for keeping your hands free and your eyes up, but their built-in assistant isn't the one everyone wants. If you use **Gemini**, the way to reach it hands-free was missing: you had to pull out your phone, unlock it and press a button.
+Meta's smart glasses are great for keeping your hands free and your eyes up, but their built-in assistant isn't the one everyone wants. If you use **Gemini**, the way to reach it hands-free was missing: you had to pull out your phone, unlock it and press a button.
 
 GlassTap fills that gap. One tap on the frame, and you're talking to Gemini.
 
@@ -107,7 +108,7 @@ The app has **no internet permission and no microphone permission**. It never he
 |---|---|
 | **Phone** | Android 13 or newer |
 | **Gemini** | The Google Gemini app, signed in, with Gemini Live available in your region |
-| **Glasses** | Bluetooth glasses whose tap sends play/pause and whose double-tap ends a call. The app starts in **Meta glasses only** mode; for other glasses or headsets, switch **Settings → Works with** to **Any Bluetooth headset** |
+| **Glasses** | **Meta smart glasses only**, such as Ray-Ban Meta. The app wakes up when glasses with "Meta" in their Bluetooth name connect. If you've renamed yours, switch **Settings → Works with** to **Any Bluetooth headset** |
 
 **Tested so far:** Ray-Ban Meta glasses with a vivo / iQOO phone on Android 17.
 
@@ -182,12 +183,12 @@ To sign with your own release key, set `RELEASE_KEYSTORE`, `RELEASE_KEY_ALIAS` a
 This is free for anyone to use, change and share. Ideas and fixes are very welcome:
 
 - 🐛 **Found a problem?** [Open an issue](https://github.com/hyperchat99999/glasstap/issues) and say which phone and glasses you use.
-- 👓 **Got other glasses working?** Tell us, so the list of tested devices can grow.
+- 👓 **Using a different Meta glasses model or phone?** Tell us how it went, so the list of tested devices can grow.
 - 🛠️ **Want to add something?** Fork it and send a pull request.
 
 Ideas for later:
 - **One tap per turn:** each tap asks one question in the same conversation, with nothing listening in between.
-- More tested glasses and phone brands.
+- More tested Meta glasses models and phone brands.
 - Translations.
 
 ## License
