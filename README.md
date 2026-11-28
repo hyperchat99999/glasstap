@@ -112,7 +112,12 @@ The app has **no internet permission and no microphone permission**. It never he
 
 **Tested so far:** Ray-Ban Meta glasses with a vivo / iQOO phone on Android 17.
 
-Other phones and Android versions should work but haven't been checked yet. The app uses Gemini's own home-screen widget to start Live, so a future Gemini update may need a matching update here. If it works (or doesn't) on your setup, [tell us which phone and glasses](https://github.com/hyperchat99999/glasstap/issues) so this list can grow.
+Other phones and Android versions should work but haven't been checked yet.
+
+> [!NOTE]
+> **Updates can break it.** GlassTap starts Live through Gemini's own home-screen widget and listens for the tap your Meta glasses send. A future Gemini, Meta glasses or Android update could change either, and the app may stop working until a matching GlassTap update arrives here.
+
+ If it works (or doesn't) on your setup, [tell us which phone and glasses](https://github.com/hyperchat99999/glasstap/issues) so this list can grow.
 
 ## Questions
 
