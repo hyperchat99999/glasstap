@@ -101,6 +101,7 @@ public class TapService extends Service {
     private boolean assistantOpen; // AssistActivity is waiting under Gemini
     private boolean liveLaunch;    // the last launch was Gemini Live (it holds the audio until it ends)
     private boolean liveActive;    // Live was started and we have not re-armed since
+    private boolean unlockedDuringLive; // user unlocked the phone after Live started (may be in another app)
     private boolean callOnGlasses; // the phone's call audio (Live runs as a call) is on the glasses
     private long hangupAt;         // when the glasses' double-tap hang-up was seen
     private int liveRetries;       // times the audio was taken again because Live came back after a hang-up
@@ -699,7 +700,7 @@ public class TapService extends Service {
                     : st == AudioManager.SCO_AUDIO_STATE_DISCONNECTED ? "dropped" : "state " + st));
             boolean wasUp = was == AudioManager.SCO_AUDIO_STATE_CONNECTED || prev == AudioManager.SCO_AUDIO_STATE_CONNECTED;
             if (st == AudioManager.SCO_AUDIO_STATE_DISCONNECTED && wasUp && liveMode != -1
-                    && am.getMode() == liveMode && !liveElsewhere) {
+                    && (am.getMode() == liveMode || am.getMode() == AudioManager.MODE_NORMAL) && !liveElsewhere) {
                 endLive("the glasses' call link dropped"); // finishLive checks it wasn't moved on purpose
             }
         }
@@ -958,6 +959,7 @@ public class TapService extends Service {
                 screenOffAt = 0;
             } else if (Intent.ACTION_USER_PRESENT.equals(i.getAction())) {
                 unlockedSincePin = true;
+                if (liveActive) unlockedDuringLive = true;
             }
         }
     };
@@ -1167,10 +1169,10 @@ public class TapService extends Service {
         if (!"home".equals(prefs().getString("afterLive", "home"))) return;
         if (am.getMode() != AudioManager.MODE_NORMAL) return; // Live (or a call) is still on
         KeyguardManager km = getSystemService(KeyguardManager.class);
-        if (screenLit() && (km == null || !km.isKeyguardLocked())) {
-            // Lit and unlocked: in a pocket (this phone reports the display "on" while the pocket guard keeps it
+        if (unlockedDuringLive && screenLit() && (km == null || !km.isKeyguardLocked())) {
+            // Unlocked while Live was running: in a pocket (display reports "on" while pocket guard keeps it
             // dark), or out and in use, where what's on screen may be an app they opened during Live. Ask the
-            // proximity sensor. Dark, or the lock screen showing, is still just Gemini behind it: go home.
+            // proximity sensor. Otherwise (started unlocked, screen dark, or lock screen showing), go home.
             long launch = launchedAt;
             whenCovered(covered -> {
                 if (launchedAt != launch || am.getMode() != AudioManager.MODE_NORMAL) return; // a new tap meanwhile
@@ -1270,6 +1272,7 @@ public class TapService extends Service {
         // lights (dimmed) for the second or so Live needs to start, and the guard goes on once Live runs.
         pocketWanted = liveLaunch && "glasses tap".equals(why);
         liveActive = false;
+        unlockedDuringLive = false;
         liveMode = -1;    // learned again for this Live
         sawMedia = false; // this is a Gemini launch, not paused music
         leaveAt = 0;
